@@ -244,6 +244,11 @@ func Execute(ctx context.Context, cfg *config.Config, p Plan, waveTimeout time.D
 	}
 
 	if !overmind.IsRunning(cfg.Root) {
+		if removed, err := overmind.ClearStaleSocket(cfg.Root); err != nil {
+			log.warnf("%v", err)
+		} else if removed {
+			log.warnf("Removed a stale .overmind.sock left by an overmind that did not exit cleanly.")
+		}
 		log.warnf("Overmind is not running. Start it with: overmind start")
 		return nil
 	}

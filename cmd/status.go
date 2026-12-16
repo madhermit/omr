@@ -35,6 +35,11 @@ func runStatus(cmd *cobra.Command, args []string) error {
 		logln(color.GreenString("Overmind:"), "running")
 	} else {
 		logln(color.YellowString("Overmind:"), "not running")
+		if removed, err := overmind.ClearStaleSocket(cfg.Root); err != nil {
+			logln(color.RedString("Warning:"), err)
+		} else if removed {
+			logln("  Removed a stale .overmind.sock left by an overmind that did not exit cleanly.")
+		}
 	}
 
 	logln()
