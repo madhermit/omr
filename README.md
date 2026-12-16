@@ -43,6 +43,7 @@ go install github.com/madhermit/omr@latest
 
 3. Use omr to switch branches and restart services:
    ```bash
+   omr start                # Start overmind in the root, from any folder
    omr status               # Show current status
    omr switch               # Switch detected service to current worktree
    omr switch --all main    # Switch all services to main worktree
@@ -55,6 +56,9 @@ go install github.com/madhermit/omr@latest
 omr [global-flags] <command> [args]
 
 Commands:
+  start [args]        Start overmind in the root (args go to overmind start)
+  connect [args]      Run overmind connect in the root
+  kill [args]         Run overmind kill in the root
   status              Show current service status
   restart [services]  Restart overmind processes (no symlink changes)
   switch [branch]     Switch symlinks to branch worktree and restart
@@ -72,6 +76,27 @@ Restart Flags:
 Switch Flags:
   -a, --all            Switch all services
 ```
+
+### Overmind pass-through: start, connect, kill
+
+`omr start`, `omr connect` and `omr kill` run the overmind command of the same
+name from the root directory, so they work from any folder, also from inside a
+worktree. omr does not parse their arguments: everything after the command goes
+to overmind unchanged (`omr start -l api,web`, `omr connect api`,
+`omr start --help` for overmind's help). Put omr's global flags before the
+command: `omr -c path/.omr.toml start -l web`. omr replaces itself with
+overmind, so overmind gets Ctrl-C and the signals and sets the exit code.
+
+Before the start, `omr start`:
+
+- stops with an error when overmind already runs in the root;
+- removes a stale `.overmind.sock` that an overmind killed without a clean exit left;
+- warns about processes that such an overmind left running, with the command that
+  stops them. The start continues: those processes may not hold the ports that
+  overmind needs.
+
+`omr connect` stops with a hint when overmind does not run. `omr restart` is
+different from `overmind restart`: it restarts in waves and waits for readiness.
 
 ## Shell Completions
 

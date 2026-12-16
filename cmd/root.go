@@ -23,8 +23,9 @@ overmind processes for seamless branch switching in development.
 
 Configure services in .omr.toml and use omr to switch between
 worktrees while automatically restarting the appropriate services.`,
-	SilenceUsage:  true,
-	SilenceErrors: true,
+	TraverseChildren: true,
+	SilenceUsage:     true,
+	SilenceErrors:    true,
 	PersistentPreRunE: func(cmd *cobra.Command, args []string) error {
 		if cmd.Name() == "init" || cmd.Name() == "version" {
 			return nil
