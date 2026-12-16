@@ -249,6 +249,7 @@ func Execute(ctx context.Context, cfg *config.Config, p Plan, waveTimeout time.D
 		} else if removed {
 			log.warnf("Removed a stale .overmind.sock left by an overmind that did not exit cleanly.")
 		}
+		overmind.ReportOrphans(cfg.Root, func(line string) { log.warnf("%s", line) })
 		log.warnf("Overmind is not running. Start it with: overmind start")
 		return nil
 	}

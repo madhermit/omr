@@ -40,6 +40,7 @@ func runStatus(cmd *cobra.Command, args []string) error {
 		} else if removed {
 			logln("  Removed a stale .overmind.sock left by an overmind that did not exit cleanly.")
 		}
+		overmind.ReportOrphans(cfg.Root, func(line string) { logln(color.YellowString("Warning:"), line) })
 	}
 
 	logln()
